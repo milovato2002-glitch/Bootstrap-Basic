@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Knowledge Check</title>
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">My Site</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero image (fluid container stretches full width) -->
+    <div id="home" class="container-fluid px-0">
+      <img src="https://picsum.photos/seed/hero123/1600/350" class="img-fluid w-100" alt="Responsive banner image">
+    </div>
+
+    <main class="container my-5">
+      <!-- Image utilities (rounded-circle below main image) -->
+      <div class="text-center mb-5">
+        <img src="https://picsum.photos/seed/avatar777/200/200" class="img-fluid rounded-circle" alt="Circular avatar">
+        <div class="mt-3 d-flex justify-content-center gap-2">
+          <button class="btn btn-primary">Always Visible</button>
+          <button class="btn btn-secondary d-none d-md-inline-block">Hidden on Small Screens</button>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <section id="about" class="mb-5">
+        <h2 class="h4 mb-3">Registration Form</h2>
+        <form class="row g-3 needs-validation" novalidate>
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">First Name</label>
+            <input type="text" class="form-control" id="firstName" required>
+            <div class="invalid-feedback">First name is required.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="lastName" required>
+            <div class="invalid-feedback">Last name is required.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            <div class="invalid-feedback">A valid email is required.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" minlength="6" required>
+            <div class="invalid-feedback">Password is required (min 6 characters).</div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="" id="terms" required>
+              <label class="form-check-label" for="terms">
+                I agree to the terms and conditions
+              </label>
+              <div class="invalid-feedback">You must agree before submitting.</div>
+            </div>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-success" type="submit">Submit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Table (table-responsive wrapper) -->
+      <section id="contact">
+        <h2 class="h4 mb-3">Recent Registrations</h2>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sara</td><td>Nguyen</td><td>sara@example.com</td><td><span class="badge text-bg-success">Approved</span></td>
+              </tr>
+              <tr>
+                <td>Marcus</td><td>Lee</td><td>marcus@example.com</td><td><span class="badge text-bg-secondary">Pending</span></td>
+              </tr>
+              <tr>
+                <td>Ana</td><td>Silva</td><td>ana@example.com</td><td><span class="badge text-bg-success">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bootstrap JS bundle (for navbar collapse + validation JS below) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Enable Bootstrap validation styles on submit -->
+    <script>
+      (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+          form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+          }, false);
+        });
+      })();
+      <!-- Hero Section -->
+<section id="hero" class="py-5 bg-light">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-6">
+<h1 class="display-5 fw-bold">Welcome to My Bootstrap Page</h1>
+<p class="lead">This is a simple hero section using Bootstrap 5. It includes text, spacing, and a call-to-action button.</p>
+<a href="#features" class="btn btn-primary btn-lg">Learn More</a>
+</div>
+<div class="col-md-6 text-center">
+<img src="https://picsum.photos/600/400" class="img-fluid rounded shadow" alt="Hero image">
+</div>
+</div>
+</div>
+</section>
+<!-- Features / Cards Section -->
+<section id="features" class="py-5">
+<div class="container">
+<h2 class="mb-4">Features</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card h-100">
+<img src="https://picsum.photos/400/250?random=1" class="card-img-top" alt="Feature 1">
+<div class="card-body">
+<h5 class="card-title">Feature One</h5>
+<p class="card-text">Short description of the first feature.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100">
+<img src="https://picsum.photos/400/250?random=2" class="card-img-top" alt="Feature 2">
+<div class="card-body">
+<h5 class="card-title">Feature Two</h5>
+<p class="card-text">Short description of the second feature.</p>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100">
+<img src="https://picsum.photos/400/250?random=3" class="card-img-top" alt="Feature 3">
+<div class="card-body">
+<h5 class="card-title">Feature Three</h5>
+<p class="card-text">Short description of the third feature.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section id="table" class="py-5 bg-light">
+<div class="container">
+<h2 class="mb-4">Sample Table</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Product A</td>
+<td>Category 1</td>
+<td>$10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Product B</td>
+<td>Category 2</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Product C</td>
+<td>Category 3</td>
+<td>$30</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+<div class="container">
+<h2 class="mb-4">Contact Us</h2>
+<form>
+<div class="mb-3">
+<label for="name" class="form-label">Name</label>
+<input type="text" id="name" class="form-control" placeholder="Your name" required>
+</div>
+<div class="mb-3">
+<label for="email" class="form-label">Email</label>
+<input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+</div>
+<div class="mb-3">
+<label class="form-label">How did you find us?</label><br>
+<div class="form-check form-check-inline">
+<input type="radio" name="source" id="src1" class="form-check-input" checked>
+<label for="src1" class="form-check-label">Search</label>
+</div>
+<div class="form-check form-check-inline">
+<input type="radio" name="source" id="src2" class="form-check-input">
+<label for="src2" class="form-check-label">Friend</label>
+</div>
+<div class="form-check form-check-inline">
+<input type="radio" name="source" id="src3" class="form-check-input">
+<label for="src3" class="form-check-label">Other</label>
+</div>
+</div>
+<div class="mb-3">
+<label for="message" class="form-label">Message</label>
+<textarea id="message" class="form-control" rows="4" placeholder="Write your message..."></textarea>
+</div>
+<button type="submit" class="btn btn-primary">Send</button>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3 mt-5">
+<div class="container">
+<p class="mb-0">&copy; 2025 My Bootstrap Page. All rights reserved.</p>
+<small>
+<a href="#home" class="text-light text-decoration-none">Back to top</a>
+</small>
+</div>
+</footer>
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3 mt-5">
+<div class="container">
+<p class="mb-0">&copy; 2025 My Bootstrap Page. All rights reserved.</p>
+<small>
+<a href="#hero" class="text-light text-decoration-none">Back to top</a>
+</small>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+    </script>
+  </body>
+</html>
